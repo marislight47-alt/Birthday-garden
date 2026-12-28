@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f7f0">
+<title>A Birthday Garden — Made with Love</title>
+<style>
+:root{--green:#365844;--deep:#294735;--ink:#344238;--cream:#faf9f4;--line:#e6e4dc;--white:#fff;--shadow:0 12px 32px rgba(45,65,48,.09)}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;padding:clamp(18px,3.5vh,42px) clamp(12px,3vw,36px) 34px;background:radial-gradient(ellipse at 50% 35%,#fff 0,#faf9f4 62%,#f3f1e8 100%);color:var(--ink);font-family:Georgia,'Times New Roman',serif;text-align:center}
+.page{max-width:1200px;margin:0 auto}.eyebrow{font:700 11px/1.4 Arial,sans-serif;letter-spacing:2.6px;text-transform:uppercase;color:#687c68;margin:0 0 12px}h1{font-size:clamp(40px,7vw,58px);font-weight:400;line-height:1.05;color:var(--green);margin:0 0 8px}.subtitle{font-size:18px;font-style:italic;color:#596459;margin:0 0 20px}
+.garden{position:relative;overflow:hidden;min-height:68vh;border:1px solid #e3e4dc;border-radius:26px;background:rgba(255,255,255,.83);box-shadow:var(--shadow);padding:26px 24px 22px;isolation:isolate}.garden:before{content:"";position:absolute;z-index:-1;inset:88px 8% 58px;opacity:.12;background-repeat:no-repeat;background-position:center;background-size:contain;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 330' fill='none' stroke='%238b9b86' stroke-width='5'%3E%3Cpath d='M80 310V95l220-65 220 65v215M100 310V115l200-58 200 58v195M300 57v253M100 115l200 75 200-75M80 95l220 95 220-95M125 310V150m350 160V150'/%3E%3Cpath d='M80 95q-25-38-5-55 25 0 25 25m420 30q25-38 5-55-25 0-25 25M180 91q-18-30 0-42 20 10 10 31m220 11q18-30 0-42-20 10-10 31'/%3E%3C/svg%3E")}
+
+.gate-screen{max-width:1200px;margin:0 auto 18px;padding:28px 22px 24px;border:1px solid #e3e4dc;border-radius:26px;background:rgba(255,255,255,.86);box-shadow:var(--shadow);transition:opacity .55s ease,transform .55s ease}.gate-screen.leaving{opacity:0;transform:scale(1.035);pointer-events:none}.gate-title{font-size:28px;font-weight:400;color:var(--green);margin:0 0 8px}.gate-copy{font-size:16px;line-height:1.5;margin:0 auto 16px;max-width:460px}.gate-art{display:block;width:min(100%,760px);height:auto;margin:0 auto 12px}.gate-leaf{fill:#8ba17f}.gate-wood{fill:#b99a70;stroke:#806b50;stroke-width:4}.gate-line{fill:none;stroke:#806b50;stroke-width:3}.gate-half{transform-box:fill-box;transform-origin:center;transition:transform 1.2s ease}.gate-screen.opening .gate-left{transform:perspective(500px) rotateY(-78deg)}.gate-screen.opening .gate-right{transform:perspective(500px) rotateY(78deg)}.enter-btn{border:1px solid #dfe5dc;border-radius:30px;background:#f8faf6;color:#385340;padding:13px 24px;font:15px Arial,sans-serif;cursor:pointer;box-shadow:0 5px 16px rgba(42,58,44,.08)}.enter-btn:hover{background:#edf3eb}.garden[hidden]{display:none}.garden.revealing{animation:appear .65s ease-out}
+.sun{position:absolute;right:11%;top:34px;width:76px;height:76px;border-radius:50%;background:#fff7d9;opacity:.6;filter:blur(1px);z-index:-1}.welcome{font-size:29px;color:var(--green);font-weight:400;margin:0 0 8px}.intro{font-size:16px;line-height:1.5;max-width:450px;margin:0 auto 20px;color:#414a42}
+.flowers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin:0 auto 16px;max-width:1000px}.flower{appearance:none;min-height:clamp(150px,22vh,230px);border:1px solid #e8e6df;border-radius:20px;background:rgba(255,255,255,.96);min-height:130px;padding:12px 8px 10px;color:var(--ink);font-family:inherit;box-shadow:0 5px 15px rgba(42,58,44,.06);cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s}.flower:hover,.flower:focus-visible{transform:translateY(-3px);border-color:#cbd6c8;box-shadow:0 8px 20px rgba(42,58,44,.1);outline:none}.flower .emoji{display:block;font-family:Arial,sans-serif;font-size:clamp(48px,6vw,76px);line-height:1.25;margin-bottom:7px}.flower strong{display:block;font-size:16px;font-weight:400;color:#385340;margin-bottom:5px}.flower small{font:12px Arial,sans-serif;color:#424942}
+.detail{position:relative;text-align:left;max-width:610px;margin:0 auto 20px;padding:17px 20px 18px;background:#fff;border:1px solid #e9e7df;border-radius:19px;box-shadow:0 7px 20px rgba(42,58,44,.07);animation:appear .2s ease-out}.detail[hidden]{display:none}.detail h2{font-size:21px;font-weight:400;color:var(--green);margin:0 100px 9px 0}.detail p{font-size:16px;line-height:1.55;margin:0;color:#41463f}.close{position:absolute;right:13px;top:12px;border:1px solid #dfe4dc;border-radius:20px;background:#f8faf6;color:#385340;padding:6px 12px;font:13px Arial,sans-serif;cursor:pointer}.close:hover{background:#edf3eb}
+.message-wrap{margin:8px auto 0}.message-btn{border:1px solid #e9e6df;background:#fff;border-radius:30px;padding:12px 22px;color:#344238;font:16px Georgia,serif;box-shadow:0 5px 16px rgba(42,58,44,.08);cursor:pointer}.message-btn:hover{background:#fffdf7}.garden-footer{font-size:15px;font-style:italic;color:#596459;margin:20px 0 0}.bottom-blooms{display:flex;justify-content:space-around;align-items:center;max-width:650px;margin:20px auto 0;font:30px Arial,sans-serif;opacity:.9}
+.scene-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px auto 0}.scene-btn{border:1px solid #dfe5dc;border-radius:30px;background:#f8faf6;color:#385340;padding:12px 22px;font:15px Arial,sans-serif;cursor:pointer}.scene-btn:hover{background:#edf3eb}.birthday-screen{max-width:1200px;min-height:68vh;margin:0 auto 18px;padding:clamp(36px,7vh,76px) 24px;border:1px solid #e7dfca;border-radius:26px;background:radial-gradient(ellipse at 50% 28%,rgba(255,255,255,.96),rgba(255,250,235,.94) 58%,rgba(244,235,211,.96));box-shadow:var(--shadow);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}.birthday-screen[hidden]{display:none}.birthday-screen:before,.birthday-screen:after{content:"✿  ❀  ✿";position:absolute;color:#b77d83;opacity:.28;font-size:clamp(28px,5vw,58px);letter-spacing:14px;white-space:nowrap}.birthday-screen:before{top:22px;left:50%;transform:translateX(-50%)}.birthday-screen:after{bottom:18px;left:50%;transform:translateX(-50%)}.birthday-flowers{font:clamp(30px,5vw,54px) Arial,sans-serif;letter-spacing:clamp(8px,3vw,28px);margin:0 0 18px;color:#9a6e65}.birthday-kicker{font:700 12px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#8a8068;margin:0 0 16px}.birthday-screen h2{font-size:clamp(42px,7vw,76px);font-weight:400;line-height:1.05;color:#365844;margin:0 0 14px}.birthday-screen .birthday-sub{font-size:clamp(19px,2.4vw,26px);font-style:italic;color:#725d54;margin:0 auto 28px;max-width:700px;line-height:1.5}.birthday-enter{border:1px solid #d8c7a5;border-radius:30px;background:linear-gradient(#fffdf7,#f3e8cf);color:#554a39;padding:14px 28px;font:16px Georgia,serif;cursor:pointer;box-shadow:0 7px 20px rgba(83,67,42,.12)}.birthday-enter:hover{background:#fff9e9}.overview{max-width:1200px;min-height:68vh;margin:0 auto 18px;padding:28px 24px;border:1px solid #e3e4dc;border-radius:26px;background:linear-gradient(#f9fbf4,#edf3e8 58%,#e4eddf);box-shadow:var(--shadow);position:relative;overflow:hidden}.overview h2{font-size:clamp(28px,4vw,42px);font-weight:400;color:var(--green);margin:4px 0 8px}.overview p{font-size:17px;line-height:1.55;max-width:620px;margin:0 auto 12px}.vista{position:relative;max-width:1200px;height:clamp(360px,62vh,680px);margin:16px auto 0;border-radius:24px;overflow:hidden;background:#dcebdc;box-shadow:0 12px 34px rgba(45,65,48,.16)}.vista:before,.vista:after{content:none}.lush-vista svg{display:block;width:100%;height:100%}.vista-sun{position:absolute;right:12%;top:10%;width:76px;height:76px;border-radius:50%;background:#fff4cf;box-shadow:0 0 35px #fff4cf}.vista-flower{position:absolute;z-index:2;font:clamp(30px,5vw,60px) Arial,sans-serif;filter:drop-shadow(0 3px 2px #66785c)}.vf1{left:10%;bottom:18%}.vf2{left:25%;bottom:28%}.vf3{left:43%;bottom:17%}.vf4{right:27%;bottom:27%}.vf5{right:10%;bottom:16%}.vista-gate{position:absolute;z-index:2;left:50%;bottom:14%;transform:translateX(-50%);font:clamp(54px,8vw,94px) Arial,sans-serif;opacity:.85}.overlay{position:fixed;inset:0;background:rgba(28,42,31,.38);display:grid;place-items:center;padding:20px;z-index:5}.overlay[hidden]{display:none}.letter{position:relative;max-width:520px;width:100%;padding:34px 28px 30px;background:#fffdf8;border:1px solid #e7e3d7;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.2);text-align:center}.letter h2{font-size:25px;font-weight:400;color:var(--green);margin:0 0 18px}.letter p{font-size:18px;line-height:1.7;margin:0;color:#3d493f}.letter .close{top:12px;right:12px}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){body{padding:18px 10px}.garden{padding:22px 12px 18px;border-radius:22px}.welcome{font-size:25px}.intro{font-size:15px}.flowers{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.flower{min-height:122px}.detail{padding:17px 15px}.detail h2{font-size:19px}.detail p{font-size:15px}.bottom-blooms{font-size:25px}.garden-footer{font-size:14px}}
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="eyebrow">A little garden made with love</p>
+  <h1>A Birthday Garden</h1>
+  <p class="subtitle">A special place for a very special mother</p>
+  <section class="gate-screen" id="gate-screen" aria-label="Garden entrance">
+    <h2 class="gate-title">A garden is waiting for you</h2>
+    <p class="gate-copy">Come a little closer. Touch the gate and step inside to discover the flowers waiting just for you.</p>
+    <svg class="gate-art" viewBox="0 0 600 285" role="img" aria-label="A welcoming garden gate with leafy vines">
+      <path d="M35 270 Q65 235 80 180 Q96 130 135 105 M565 270 Q535 235 520 180 Q504 130 465 105" fill="none" stroke="#91a783" stroke-width="8" stroke-linecap="round"/>
+      <g class="gate-half gate-left"><path class="gate-wood" d="M105 260V95Q105 40 175 40Q245 40 245 95V260Z"/><path class="gate-line" d="M125 260V100Q125 60 175 60Q225 60 225 100V260M145 260V95M205 260V95M105 135H245M105 205H245"/><circle cx="222" cy="164" r="5" fill="#f4e7c9"/></g>
+      <g class="gate-half gate-right"><path class="gate-wood" d="M355 260V95Q355 40 425 40Q495 40 495 95V260Z"/><path class="gate-line" d="M375 260V100Q375 60 425 60Q475 60 475 100V260M395 260V95M455 260V95M355 135H495M355 205H495"/><circle cx="378" cy="164" r="5" fill="#f4e7c9"/></g>
+      <path d="M70 270H530" stroke="#a6b69a" stroke-width="5" stroke-linecap="round"/>
+      <g class="gate-leaf"><ellipse cx="82" cy="145" rx="12" ry="24" transform="rotate(-38 82 145)"/><ellipse cx="105" cy="111" rx="11" ry="22" transform="rotate(28 105 111)"/><ellipse cx="518" cy="145" rx="12" ry="24" transform="rotate(38 518 145)"/><ellipse cx="495" cy="111" rx="11" ry="22" transform="rotate(-28 495 111)"/><ellipse cx="65" cy="205" rx="10" ry="20" transform="rotate(-55 65 205)"/><ellipse cx="535" cy="205" rx="10" ry="20" transform="rotate(55 535 205)"/></g>
+      <path d="M270 270Q300 225 330 270" fill="none" stroke="#d7d4c7" stroke-width="10" stroke-linecap="round"/>
+    </svg>
+    <button class="enter-btn" id="enter-garden" type="button">🌿 Touch the gate to enter 🌿</button>
+  </section>
+  <section class="birthday-screen" id="birthday-screen" hidden aria-label="75th birthday greeting">
+    <div class="birthday-flowers" aria-hidden="true">🌷　🌸　🌹　🌼</div>
+    <p class="birthday-kicker">A celebration made with love</p>
+    <h2>Happy 75th Birthday, Mom!</h2>
+    <p class="birthday-sub">Today, this little garden blooms just for you. May it bring you a moment of beauty, joy, and all the love you have given through the years.</p>
+    <button class="birthday-enter" id="birthday-continue" type="button">Step into your garden →</button>
+  </section>
+  <section class="overview" id="overview-screen" hidden aria-label="Garden overview">
+    <h2>A peaceful garden awaits</h2>
+    <p>Take in the flowers, the gentle path, and the quiet beauty of this little place made with love.</p>
+    <div class="vista lush-vista" role="img" aria-label="A lush illustrated garden with a rose-covered arbor, winding stone path, flower beds, mature trees, and a small fountain">
+      <img src="garden-overview.png" alt="A richly detailed storybook garden with a rose-covered arbor, winding stone path, abundant flowers, a white gazebo, and a sparkling fountain" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center center">
+    </div>
+    <div class="scene-actions"><button class="scene-btn" id="overview-back" type="button">↶ Return to main gate</button><button class="scene-btn" id="continue-flowers" type="button">Continue to the flowers →</button></div>
+  </section>
+  <section class="garden" aria-label="Birthday garden" hidden>
+    <div class="sun" aria-hidden="true"></div>
+    <h2 class="welcome">Welcome to your garden!</h2>
+    <p class="intro">Take a little stroll. Touch each flower to discover its special<br class="wide"> story.</p>
+    <div class="flowers">
+      <button class="flower" data-flower="tulip" aria-controls="flower-detail"><span class="emoji">🌷</span><strong>The Tulip</strong><small>Touch to discover</small></button>
+      <button class="flower" data-flower="daisy" aria-controls="flower-detail"><span class="emoji">🌼</span><strong>The Daisy</strong><small>Touch to discover</small></button>
+      <button class="flower" data-flower="lily" aria-controls="flower-detail"><span class="emoji">🪷</span><strong>The Lily</strong><small>Touch to discover</small></button>
+      <button class="flower" data-flower="rose" aria-controls="flower-detail"><span class="emoji">🌹</span><strong>The Rose</strong><small>Touch to discover</small></button>
+    </div>
+    <section class="detail" id="flower-detail" aria-live="polite" hidden>
+      <button class="close" id="close-detail" type="button" aria-label="Close flower description">Close ×</button>
+      <h2 id="detail-title"></h2><p id="detail-text"></p>
+    </section>
+    <div class="message-wrap"><button class="message-btn" id="open-letter" type="button">💌 A birthday message for you</button></div>
+    <div class="bottom-blooms" aria-hidden="true"><span>🌷</span><span>🌼</span><span>🌸</span><span>🌺</span><span>🌿</span></div>
+    <div class="scene-actions"><button class="scene-btn" id="flowers-back" type="button">↶ Return to main gate</button></div>
+  </section>
+  <p class="garden-footer" hidden>May this garden always remind you how loved you are. 🌷</p>
+</main>
+<div class="overlay" id="letter-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="letter-title">
+  <section class="letter"><button class="close" id="close-letter" type="button">Close ×</button>
+    <h2 id="letter-title">💌 A birthday message for you</h2>
+    <p>Happy birthday to you mom.<br>You are an amazing being and wonderful in so many ways!<br>I'm so grateful to have you as my mother and friend on this Earth Walk...<br>May your days be filled with Grace and blessings.<br>With love...<br>Your Son ❤️</p>
+  </section>
+</div>
+<script>
+const gateScreen=document.getElementById('gate-screen');
+const gardenScreen=document.querySelector('.garden');
+const overviewScreen=document.getElementById('overview-screen');
+const birthdayScreen=document.getElementById('birthday-screen');
+function showGate(){
+  gardenScreen.hidden=true;overviewScreen.hidden=true;birthdayScreen.hidden=true;gateScreen.hidden=false;
+  gateScreen.classList.remove('opening','leaving');
+  document.querySelector('.garden-footer').hidden=true;
+  detail.hidden=true;overlay.hidden=true;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('enter-garden').addEventListener('click',()=>{
+  gateScreen.classList.add('opening');
+  window.setTimeout(()=>{
+    gateScreen.classList.add('leaving');
+    window.setTimeout(()=>{gateScreen.hidden=true;birthdayScreen.hidden=false;birthdayScreen.classList.add('revealing');window.scrollTo({top:0,behavior:'smooth'});},450);
+  },850);
+});
+document.getElementById('birthday-continue').addEventListener('click',()=>{birthdayScreen.hidden=true;overviewScreen.hidden=false;overviewScreen.classList.add('revealing');window.scrollTo({top:0,behavior:'smooth'});});
+document.getElementById('continue-flowers').addEventListener('click',()=>{overviewScreen.hidden=true;gardenScreen.hidden=false;gardenScreen.classList.add('revealing');document.querySelector('.garden-footer').hidden=false;window.scrollTo({top:0,behavior:'smooth'});});
+document.getElementById('overview-back').addEventListener('click',showGate);
+document.getElementById('flowers-back').addEventListener('click',showGate);
+const flowerInfo={
+ tulip:{title:'🌷 The Tulip',text:'Tulips are loved for their graceful shape and beautiful colors. They are often associated with perfect love, warmth, and the arrival of spring.'},
+ daisy:{title:'🌼 The Daisy',text:'Daisies are cheerful flowers that symbolize innocence, hope, and new beginnings. Their bright faces bring a little sunshine to any garden.'},
+ lily:{title:'🪷 The Lily',text:'Lilies are treasured for their elegant blooms and fragrance. They are commonly used in bouquets and gardens, and often symbolize devotion, beauty, and renewal.'},
+ rose:{title:'🌹 The Rose',text:'Roses are timeless flowers often given as a sign of love and appreciation. Their many colors carry different meanings, but the rose is especially known as a symbol of heartfelt affection.'}
+};
+const detail=document.getElementById('flower-detail');
+document.querySelectorAll('[data-flower]').forEach(button=>button.addEventListener('click',()=>{const info=flowerInfo[button.dataset.flower];document.getElementById('detail-title').textContent=info.title;document.getElementById('detail-text').textContent=info.text;detail.hidden=false;}));
+function closeDetail(){detail.hidden=true;}
+document.getElementById('close-detail').addEventListener('click',closeDetail);
+const overlay=document.getElementById('letter-overlay');
+document.getElementById('open-letter').addEventListener('click',()=>{overlay.hidden=false;});
+document.getElementById('close-letter').addEventListener('click',()=>{overlay.hidden=true;});
+overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.hidden=true;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDetail();overlay.hidden=true;}});
+</script>
+</body>
+</html>
